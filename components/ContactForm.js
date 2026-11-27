@@ -16,7 +16,6 @@ import { motion, AnimatePresence } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
 import { inquirySchema } from "@/schemas/inquirySchema";
 import { useEntrance } from "./EntranceContext";
 
@@ -237,7 +236,7 @@ export default function ContactForm() {
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "message-error" : undefined}
               {...register("message")}
-              className={`${inputClasses} resize-y min-h-[120px]`}
+              className={`${inputClasses} resize-y min-h-[120px] focus:outline-none`}
             />
           </div>
 

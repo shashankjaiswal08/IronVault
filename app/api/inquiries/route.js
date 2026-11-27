@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { jsx } from "react/jsx-runtime";
 import { Resend } from "resend";
-
 import connectDB from "@/lib/db";
 import Inquiry from "@/models/Inquiry";
 import { inquirySchema } from "@/schemas/inquirySchema";
@@ -63,7 +62,6 @@ export async function POST(request) {
         CONTACT_REPLY_TO_EMAIL,
         PORTFOLIO_URL,
       } = process.env;
-
       if (
         !RESEND_API_KEY ||
         !RESEND_FROM_EMAIL ||
@@ -88,7 +86,6 @@ export async function POST(request) {
       if (error) {
         throw new Error(error.message);
       }
-
       emailSent = true;
       console.log("Welcome email accepted by Resend:", data?.id);
     } catch (emailError) {
