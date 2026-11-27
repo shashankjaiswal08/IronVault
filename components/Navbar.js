@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { RiArrowRightUpLine, RiCloseFill, RiMenu3Fill } from "react-icons/ri";
 import { AnimatePresence, motion } from "motion/react";
+import { useEntrance } from "./EntranceContext";
 
 const navLinks = [
   {
@@ -60,9 +61,16 @@ const Navbar = () => {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const navRef = useRef(null);
   const mobileRef = useRef(null);
+  const { isEntranceComplete } = useEntrance();
 
   useGSAP(
     () => {
+      if (!isEntranceComplete) {
+        gsap.set(".logo, .links .link", { autoAlpha: 0 });
+        return;
+      }
+
+      gsap.set(".logo, .links .link", { autoAlpha: 1 });
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from(".logo", {
         y: -50,
@@ -80,11 +88,17 @@ const Navbar = () => {
         "-=0.1",
       );
     },
-    { scope: navRef },
+    { scope: navRef, dependencies: [isEntranceComplete] },
   );
 
   useGSAP(
     () => {
+      if (!isEntranceComplete) {
+        gsap.set(".logo, .menuToggle", { autoAlpha: 0 });
+        return;
+      }
+
+      gsap.set(".logo, .menuToggle", { autoAlpha: 1 });
       gsap.from(".logo, .menuToggle", {
         y: -50,
         opacity: 0,
@@ -93,7 +107,7 @@ const Navbar = () => {
         ease: "power3.out",
       });
     },
-    { scope: mobileRef },
+    { scope: mobileRef, dependencies: [isEntranceComplete] },
   );
 
   return (
@@ -132,13 +146,6 @@ const Navbar = () => {
                 </Link>
               </motion.div>
             ))}
-            {/* // <Link
-              //   key={item.name}
-              //   href={item.href}
-              //   className={`link ${item.href === "#contact" ? "border border-zinc-500 bg-accent hover:bg-transparent text-lg hover:text-foreground active:scale-[0.9] text-zinc-950 rounded-full px-4 py-2 inline-flex items-center md:ml-8 lg:ml-20" : "text-zinc-300 hover:text-zinc-200 hover:bg-zinc-700/50 rounded-lg"} text-lg px-2 py-1 inline-flex items-center `}
-              // >
-              //   {item.name}
-              // </Link> */}
           </div>
         </nav>
 

@@ -1,4 +1,13 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import FAQAccordion from "./FAQAccordion";
+import { useEntrance } from "./EntranceContext";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const faqs = [
   {
@@ -45,16 +54,66 @@ const faqs = [
 ];
 
 const FAQ = () => {
+  const sectionRef = useRef(null);
+  const { isEntranceComplete } = useEntrance();
+
+  useGSAP(
+    () => {
+      if (!isEntranceComplete) return;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 85%",
+          once: true,
+        },
+        defaults: { ease: "power3.out" },
+      });
+
+      tl.from("[data-faq-heading]", {
+        x: -80,
+        opacity: 0,
+        duration: 0.7,
+      })
+        .from(
+          "[data-faq-subtext]",
+          {
+            y: 20,
+            opacity: 0,
+            duration: 0.5,
+          },
+          "-=0.3",
+        )
+        .from(
+          "[data-faq-accordion]",
+          {
+            x: -80,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.2,
+          },
+          "-=0.2",
+        );
+    },
+    { scope: sectionRef, dependencies: [isEntranceComplete] },
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="faq"
       className="w-full min-h-screen bg-accent px-4 py-20 md:px-8 lg:px-16"
     >
       <div className="info flex flex-col items-start gap-10 border-b border-background/80 pb-10">
-        <h2 className="text-background text-3xl lg:text-[2.5rem] font-bio-rhyme font-bold">
+        <h2
+          data-faq-heading
+          className="text-background text-3xl lg:text-[2.5rem] font-bio-rhyme font-bold"
+        >
           FAQs
         </h2>
-        <p className="text-background/65 text-lg font-bio-rhyme font-semibold">
+        <p
+          data-faq-subtext
+          className="text-background/65 text-lg font-bio-rhyme font-semibold"
+        >
           <b className="text-xl">
             {`QUESTIONS?`}
             <br />
@@ -63,7 +122,7 @@ const FAQ = () => {
         </p>
       </div>
       {/* Accordion */}
-      <div className="mt-10">
+      <div data-faq-accordion data-speed="1.02" className="mt-10">
         <FAQAccordion faqs={faqs} />
       </div>
     </section>

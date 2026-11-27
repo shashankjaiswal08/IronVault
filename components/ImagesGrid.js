@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "motion/react";
+import { useEntrance } from "./EntranceContext";
 
 const images = [
   {
@@ -62,34 +66,50 @@ const images = [
 ];
 
 export default function ImageGrid() {
+  const { isEntranceComplete } = useEntrance();
+  // const speeds = ["0.94", "1.04", "0.97", "1.05", "0.96", "1.03"];
+
   return (
     <div className="grid grid-cols-12 gap-2 font-bio-rhyme">
-      {images.map((image) => (
+      {images.map((image, index) => (
         <div
           key={image.number}
-          className={`group relative min-h-[240px] overflow-hidden cursor-pointer transition-all duration-300 ease-out ${image.className}`}
+          // data-speed={speeds[index % speeds.length]}
+          className={image.className}
         >
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            preload
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div className="absolute inset-0 flex items-end bg-black/0 p-6 opacity-0 transition-all duration-500 group-hover:bg-black/40 group-hover:opacity-100">
-            <div className="max-w-sm translate-y-4 border border-white/40 bg-black/70 p-5 text-accent backdrop-blur-sm transition-transform duration-500 group-hover:translate-y-0">
-              <span className="text-xs tracking-[0.25em]">
-                {image.number} / {image.category}
-              </span>
-              <h3 className="mt-2 text-2xl font-bold">
-                {image.title}
-              </h3>
-              <p className="mt-2 text-sm text-white/70">
-                {image.description}
-              </p>
+          <motion.div
+            initial={{ opacity: 0, y: 25, scale: 0.96 }}
+            whileInView={isEntranceComplete ? { opacity: 1, y: 0, scale: 1 } : undefined}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{
+              duration: 0.55,
+              delay: (index % 3) * 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            whileHover={{ scale: 1.02 }}
+            className="group relative h-full min-h-[240px] overflow-hidden cursor-pointer"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 flex items-end bg-black/0 p-6 opacity-0 transition-all duration-500 group-hover:bg-black/40 group-hover:opacity-100">
+              <div className="max-w-sm translate-y-4 border border-white/40 bg-black/70 p-5 text-accent backdrop-blur-sm transition-transform duration-500 group-hover:translate-y-0">
+                <span className="text-xs tracking-[0.25em]">
+                  {image.number} / {image.category}
+                </span>
+                <h3 className="mt-2 text-2xl font-bold">
+                  {image.title}
+                </h3>
+                <p className="mt-2 text-sm text-white/70">
+                  {image.description}
+                </p>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       ))}
     </div>

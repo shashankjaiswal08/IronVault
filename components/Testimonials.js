@@ -1,4 +1,13 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import ReviewsMarquee from "./ReviewsMarquee";
+import { useEntrance } from "./EntranceContext";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const reviews = [
   {
@@ -32,13 +41,64 @@ const reviews = [
 ];
 
 const Testimonials = () => {
+  const sectionRef = useRef(null);
+  const { isEntranceComplete } = useEntrance();
+
+  useGSAP(
+    () => {
+      if (!isEntranceComplete) return;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 85%",
+          once: true,
+        },
+        defaults: { ease: "power3.out" },
+      });
+
+      tl.from("[data-testimonials-heading]", {
+        x: -80,
+        opacity: 0,
+        duration: 0.7,
+      })
+        .from(
+          "[data-testimonials-text]",
+          {
+            y: 30,
+            opacity: 0,
+            duration: 0.6,
+          },
+          "-=0.3",
+        )
+        .from(
+          "[data-testimonials-marquee]",
+          {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+          },
+          "-=0.3",
+        );
+    },
+    { scope: sectionRef, dependencies: [isEntranceComplete] },
+  );
+
   return (
-    <section className="w-full overflow-hidden bg-background px-4 py-20 md:px-8 lg:px-16">
+    <section
+      ref={sectionRef}
+      className="w-full overflow-hidden bg-background px-4 py-20 md:px-8 lg:px-16"
+    >
       <div className="info flex flex-col items-start gap-10 border-b border-accent/30 pb-10">
-        <h2 className="text-foreground text-3xl lg:text-[2.5rem] font-bio-rhyme font-bold">
+        <h2
+          data-testimonials-heading
+          className="text-foreground text-3xl lg:text-[2.5rem] font-bio-rhyme font-bold"
+        >
           Testimonials
         </h2>
-        <p className="text-foreground/65 text-lg font-bio-rhyme font-semibold">
+        <p
+          data-testimonials-text
+          className="text-foreground/65 text-lg font-bio-rhyme font-semibold"
+        >
           <b className="text-xl text-foreground/75">WHAT OUR CLIENTS SAY ABOUT US</b>
           <br /> <br />
           {`The work speaks for itself. Hear from people who chose to show up,
@@ -46,7 +106,7 @@ const Testimonials = () => {
         </p>
       </div>
       {/* Reviews */}
-      <div className="mt-10">
+      <div data-testimonials-marquee data-speed="1.03" className="mt-10">
         <ReviewsMarquee reviews={reviews} />
       </div>
     </section>

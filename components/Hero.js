@@ -4,16 +4,26 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion } from "motion/react";
+import { useEntrance } from "./EntranceContext";
 
 gsap.registerPlugin(useGSAP);
 
 const Hero = () => {
   const heroRef = useRef(null);
+  const { isEntranceComplete } = useEntrance();
 
   useGSAP(
     () => {
       if (!heroRef.current) return;
-      gsap.set(heroRef.current, { autoAlpha: 1 });
+      const targets =
+        "[data-hero-eyebrow], [data-hero-title], [data-hero-description], [data-hero-actions] > *";
+
+      if (!isEntranceComplete) {
+        gsap.set(targets, { autoAlpha: 0 });
+        return;
+      }
+
+      gsap.set(targets, { autoAlpha: 1 });
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from("[data-hero-eyebrow]", {
         y: -200,
@@ -49,12 +59,13 @@ const Hero = () => {
           "-=0.2",
         );
     },
-    { scope: heroRef },
+    { scope: heroRef, dependencies: [isEntranceComplete] },
   );
 
   return (
     <>
       <section
+        data-speed='0.85'
         ref={heroRef}
         id="home"
         className="h-screen w-full flex flex-col items-center px-4 md:px-8 lg:px-16"
@@ -77,7 +88,7 @@ const Hero = () => {
               Build strength. Push your limits. Become harder to break.
             </h1>
           </div>
-          <div className="lg:w-[30%] h-full flex flex-col items-end justify-end">
+          <div  className="lg:w-[30%] h-full flex flex-col items-end justify-end">
             <p
               data-hero-description
               className="text-sm lg:text-lg mt-2 lg:mt-0 font-bio-rhyme font-medium text-center lg:text-start"
@@ -99,7 +110,7 @@ const Hero = () => {
               href="#contact"
               className="border border-zinc-500 bg-accent hover:bg-transparent text-lg hover:text-foreground text-zinc-950 rounded-full px-4 py-2 inline-flex items-center"
             >
-              Start Now
+              Book A Demo
             </Link>
           </motion.div>
           <motion.div
