@@ -103,16 +103,16 @@ const CTA_Footer = () => {
           },
           "-=0.2",
         )
-        .from(
-          "[data-footer-wordmark]",
-          {
-            y: 60,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-          },
-          "-=0.3",
-        );
+        // .from(
+        //   "[data-footer-wordmark]",
+        //   {
+        //     y: 60,
+        //     opacity: 0,
+        //     duration: 0.8,
+        //     ease: "power3.out",
+        //   },
+        //   "-=0.3",
+        // );
     },
     { scope: footerRef, dependencies: [isEntranceComplete] },
   );
@@ -210,22 +210,34 @@ const CTA_Footer = () => {
               </div>
             ))}
           </div>
+          
+        {/* Full-width bottom display wordmark */}
+        <div
+          data-footer-wordmark
+          aria-hidden="true"
+          className="w-full overflow-hidden select-none pt-8"
+        >
+          <p className="w-full text-center font-bio-rhyme font-extrabold tracking-tighter leading-[0.82] text-[18vw] whitespace-nowrap bg-linear-to-b from-foreground/40 via-foreground/30 to-foreground/20 bg-clip-text text-transparent">
+            {['I', 'r', 'o', 'n', 'V', 'a', 'u', 'l', 't'].map((letter, index) => {
+              return (
+                <motion.span
+                  key={index}
+                  initial={{ y: '0' }}
+                  onHoverStart={{ y: -10 , color: '#FACC15' }} // Change color on hover
+                  onHoverEnd={{ y: '0', color: '#000000' }} // Reset color on hover end
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                >
+                  {letter}
+                </motion.span>
+              );
+            })}
+          </p>
+        </div>
           <p
             data-footer-copyright
             className="mt-10 py-5 border-t border-accent/50 text-center text-foreground/65 text-sm font-bio-rhyme font-semibold"
           >
             {`© ${currentYear} IronVault. All rights reserved.`}
-          </p>
-        </div>
-
-        {/* Full-width bottom display wordmark */}
-        <div
-          data-footer-wordmark
-          aria-hidden="true"
-          className="w-full overflow-hidden select-none pt-2 pb-1"
-        >
-          <p className="w-full text-center font-bio-rhyme font-extrabold tracking-tighter leading-[0.82] text-[17.5vw] whitespace-nowrap bg-linear-to-b from-foreground/40 via-foreground/20 to-transparent bg-clip-text text-transparent">
-            IronVault
           </p>
         </div>
       </footer>

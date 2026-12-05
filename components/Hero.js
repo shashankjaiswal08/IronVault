@@ -72,7 +72,7 @@ const Hero = () => {
       >
         <div
           id="hero-box"
-          className="flex flex-col items-center lg:flex-row lg:items-center lg:justify-between gap-4 w-[90%] lg:w-full border-b-2 border-accent/50 pb-6 mt-75  lg:mt-55 lg:h-1/3"
+          className="flex flex-col items-center lg:flex-row lg:items-center lg:justify-between gap-4 w-[90%] lg:w-full border-b-2 border-accent/50 pb-6 mt-70 lg:mt-62 lg:h-1/3"
         >
           <div className="lg:w-[55%] h-full flex flex-col lg:items-start lg:justify-end">
             <p
