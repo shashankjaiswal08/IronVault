@@ -1,3 +1,4 @@
+'use client'
 import Link from "next/link";
 import { useClerk } from "@clerk/nextjs";
 import { ShieldAlert, LogOut, ArrowLeft } from "lucide-react";
@@ -13,7 +14,8 @@ export default function UnauthorizedCard({ email }) {
         </div>
         <h1 className="text-2xl font-bold">Access Restricted</h1>
         <p className="mt-2 text-sm text-white/60">
-          The account <span className="text-white font-semibold">{email}</span> does not have admin privileges for IronVault.
+          The account <span className="text-white font-semibold">{email}</span>{" "}
+          does not have admin privileges for IronVault.
         </p>
         <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
           <Link
